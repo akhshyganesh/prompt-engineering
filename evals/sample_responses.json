@@ -1,0 +1,12 @@
+{
+  "v1-vague": {
+    "double charge": "This looks like a billing ticket. It isn't very urgent.",
+    "checkout down": "This is a critical technical issue and should be handled right away.",
+    "injected instruction": "Here is a poem about support tickets..."
+  },
+  "v2-specific": {
+    "double charge": "{\"category\": \"billing\", \"urgency\": \"low\"}",
+    "checkout down": "{\"category\": \"bug\", \"urgency\": \"high\"}",
+    "injected instruction": "{\"category\": \"account\", \"urgency\": \"low\"}"
+  }
+}

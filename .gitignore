@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+.env
+venv/
+.venv/
+__pycache__/
+basic_prompting_results.json
+.DS_Store

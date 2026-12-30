@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [develop]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover tests
+      - run: python3 implementations/python/templates/content_templates.py
+      - name: Python requirements install and the example imports
+        run: |
+          pip install -q -r implementations/python/requirements.txt
+          python3 -c "import runpy; runpy.run_path('implementations/python/examples/basic_prompting.py', run_name='check')"
+      - name: RAG example installs and loads
+        working-directory: rag
+        env:
+          OPENAI_API_KEY: placeholder
+        run: npm install --silent && node -e "require('./index.js')"
